@@ -257,6 +257,8 @@ You need four things, and all of them are free.
 
 > **VS Code isn't Visual Studio.** [Visual Studio](https://visualstudio.microsoft.com/) is Microsoft's separate, heavier IDE, used mostly for C# and C++. For web development, download **Visual Studio Code** from [code.visualstudio.com](https://code.visualstudio.com/).
 >
+> To get it, open your web browser, click in the address bar at the top, type `code.visualstudio.com`, and press **Enter**. Click the download button for your system (unsure of its exact label), then open the downloaded file from your **Downloads** folder. In the Windows installer, keep **Add to PATH** ticked on the **Select Additional Tasks** screen: it lets the `code` command in Section 6.3 work.
+>
 > **Skip Atom.** It was a popular free editor, but GitHub retired it on December 15, 2022, and it no longer gets updates.
 
 To install VS Code (and Git, Node.js and Python) with one command each, see the developer setup section of the [CLI Cheat Sheet](https://github.com/ImmuneMoon/CLI-Cheat-Sheet).
@@ -284,23 +286,35 @@ Try it now: right-click any part of this page and choose **Inspect**.
 ### 6.3 Git and GitHub
 
 * **Git** is version control: it saves snapshots of your project, so you can see what changed and undo mistakes. It runs on your computer.
-* **GitHub** is a website that stores your Git projects online, shows them to employers, and lets you work with others. [Make an account](https://github.com/) early and keep your work there.
+* **GitHub** is a website that stores your Git projects online, shows them to employers, and lets you work with others. [Make an account](https://github.com/) early and keep your work there: open your web browser, click in the address bar at the top, type `github.com`, press **Enter**, and click **Sign up** at the top right.
 
-After installing Git (see the [CLI Cheat Sheet](https://github.com/ImmuneMoon/CLI-Cheat-Sheet)), tell it who you are, once:
+After installing Git (see the [CLI Cheat Sheet](https://github.com/ImmuneMoon/CLI-Cheat-Sheet)), tell it who you are, once. Open PowerShell: press the **Windows key**, type `powershell`, and press **Enter**. (On macOS or Linux, open **Terminal**.) Type each line, with your own name and email in the quotes, and press **Enter** after it:
 
 ```powershell
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 ```
 
-Use the email address on your GitHub account, or GitHub's private `noreply` address from your GitHub email settings if you'd rather not publish your real one.
+* `git config --global user.name` sets the name saved with every commit you make. `--global` means it applies to every project on this computer, so you only do it once.
+* `git config --global user.email` sets the email address saved with every commit.
 
-Check your tools are installed:
+* **Went well:** each line prints nothing and the prompt comes back.
+* **`git` "is not recognized as the name of a cmdlet":** Git isn't installed, or this window was opened before it was. Install Git, close PowerShell, open a new one, and try again.
+* **The window:** keep it open for the check below. It can be closed afterwards: the settings are saved.
+
+Use the email address on your GitHub account, or GitHub's private `noreply` address from your GitHub email settings if you'd rather not publish your real one. To find it, on github.com click your profile picture at the top right, choose **Settings**, then **Emails** in the left-hand menu. The `noreply` address is shown there, next to the **Keep my email addresses private** option.
+
+Check your tools are installed. In the same PowerShell window, type each line and press **Enter**:
 
 ```powershell
 git --version
 code --version
 ```
+
+* `git --version` prints the version of Git you have. `code --version` does the same for VS Code.
+* **Went well:** `git --version` prints a line such as `git version 2.` followed by more numbers. `code --version` prints three short lines: a version number, a long code of letters and numbers, and your system type, such as `x64`.
+* **"is not recognized as the name of a cmdlet":** that tool isn't installed, or isn't on your PATH. For `code`, reinstall VS Code with **Add to PATH** ticked (Section 6.1). Then close PowerShell, open a new one, and try again.
+* **The window:** it can be closed once both lines have printed.
 
 Then:
 * GitHub's [Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world) tutorial teaches repositories, branches and pull requests in the browser.
